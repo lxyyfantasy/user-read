@@ -14,14 +14,11 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
 
-      - name: Install Gradle
-        run: sudo apt update && sudo apt install -y gradle
-
-      - name: Generate Gradle Wrapper
-        run: gradle wrapper
-
-      - name: Add execute permission
-        run: chmod +x gradlew
+      - name: Generate wrapper with compatible Gradle 6.7.1
+        run: |
+          sudo apt update && sudo apt install -y gradle
+          gradle wrapper --gradle-version 6.7.1
+          chmod +x gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
