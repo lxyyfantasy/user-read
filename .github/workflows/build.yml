@@ -16,7 +16,6 @@ jobs:
 
       - name: Generate wrapper with compatible Gradle 6.7.1
         run: |
-          sudo apt update && sudo apt install -y gradle
           gradle wrapper --gradle-version 6.7.1
           chmod +x gradlew
 
