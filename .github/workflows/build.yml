@@ -14,10 +14,16 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
 
-      - name: Generate wrapper with compatible Gradle 6.7.1
-        run: |
-          gradle wrapper --gradle-version 6.7.1
-          chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '6.7.1'
+
+      - name: Generate wrapper
+        run: gradle wrapper --gradle-version 6.7.1
+
+      - name: Permission
+        run: chmod +x gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
