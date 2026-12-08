@@ -2,9 +2,10 @@ package com.example.usernotice;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.style.AbsoluteSizeSpan;
+import android.text.style.ForegroundColorSpan;
+import android.graphics.Color;
 import android.widget.TextView;
 
 public class MainActivity extends AppCompatActivity {
@@ -35,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
         if (idx2 != -1) {
             ssb.setSpan(new AbsoluteSizeSpan(24, true), idx2, idx2 + 4, 0);
         }
+        ssb.setSpan(new ForegroundColorSpan(Color.BLACK), 0, raw.length(), 0);
 
         tv.setText(ssb);
     }
