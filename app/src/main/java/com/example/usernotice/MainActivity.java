@@ -22,6 +22,7 @@ import java.net.URL;
 public class MainActivity extends AppCompatActivity {
 
     private static final String ENDPOINT = "http://47.93.11.7:21120/userread";
+	private static final String LAST_FETCH_DATE = "last_fetch_date";
     private static final String FILE_NAME = "userread.txt";
     private static final String TITLE = "用户须知";
 
@@ -55,7 +56,11 @@ public class MainActivity extends AppCompatActivity {
         }
         render(local);
 
-        new Thread(this::fetchRemote).start();
+        String today = todayStr();
+        String last = getSharedPreferences("notice", MODE_PRIVATE).getString(LAST_FETCH_DATE, "");
+        if (!today.equals(last)) {
+            new Thread(this::fetchRemote).start();
+        }
     }
 
     private File localFile() {
@@ -112,11 +117,19 @@ public class MainActivity extends AppCompatActivity {
             if (remote.trim().isEmpty()) return;
 
             writeLocal(remote);
+			getSharedPreferences("notice", MODE_PRIVATE)
+                    .edit()
+                    .putString(LAST_FETCH_DATE, todayStr())
+                    .apply();
             mainHandler.post(() -> render(remote));
         } catch (Exception ignored) {
         } finally {
             if (conn != null) conn.disconnect();
         }
+    }
+
+    private String todayStr() {
+        return new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(new java.util.Date());
     }
 
     private void render(String body) {
